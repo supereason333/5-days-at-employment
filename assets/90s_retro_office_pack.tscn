@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://hrt4uajndp0o"]
+
+[ext_resource type="PackedScene" uid="uid://d157n8fqcxrt4" path="res://assets/models/90s-retro-office-pack/source/90s Retro Office Pack.glb" id="1_t16hh"]
+
+[node name="90s Retro Office Pack" unique_id=1252047578 instance=ExtResource("1_t16hh")]
+
+[node name="Plane" parent="." index="0" unique_id=2061857343]
+metadata/_edit_lock_ = true
