@@ -14,6 +14,14 @@ bg_color = Color(0.13476563, 0.13476563, 0.13476563, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a0t2l"]
 bg_color = Color(0.7441406, 0.7441406, 0.7441406, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g3mwp"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 25
+border_width_top = 25
+border_width_right = 25
+border_width_bottom = 25
+border_color = Color(0.46484375, 0.46484375, 0.46484375, 1)
+
 [node name="Office" type="Control" unique_id=1294841056]
 layout_mode = 3
 anchors_preset = 15
@@ -39,23 +47,27 @@ theme_override_constants/margin_bottom = 25
 layout_mode = 2
 mouse_filter = 2
 
-[node name="TopBar" type="HBoxContainer" parent="UI/Control" unique_id=774292921]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Control" unique_id=235709635]
 layout_mode = 1
-anchors_preset = 10
+anchors_preset = 15
 anchor_right = 1.0
-offset_bottom = 58.0
+anchor_bottom = 1.0
 grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TopBar" type="HBoxContainer" parent="UI/Control/VBoxContainer" unique_id=774292921]
+layout_mode = 2
 mouse_filter = 2
 script = ExtResource("35_5bs7n")
 
-[node name="TimeLabel" type="Label" parent="UI/Control/TopBar" unique_id=810326902]
+[node name="TimeLabel" type="Label" parent="UI/Control/VBoxContainer/TopBar" unique_id=810326902]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "10am"
 label_settings = SubResource("LabelSettings_26ul0")
 vertical_alignment = 1
 
-[node name="Grid" type="GridContainer" parent="UI/Control/TopBar" unique_id=813284865]
+[node name="Grid" type="GridContainer" parent="UI/Control/VBoxContainer/TopBar" unique_id=813284865]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 3.0
@@ -63,12 +75,12 @@ mouse_filter = 2
 theme_override_constants/h_separation = 20
 columns = 2
 
-[node name="Label2" type="Label" parent="UI/Control/TopBar/Grid" unique_id=554703831]
+[node name="Label2" type="Label" parent="UI/Control/VBoxContainer/TopBar/Grid" unique_id=554703831]
 layout_mode = 2
 text = "Energy"
 label_settings = SubResource("LabelSettings_g6veu")
 
-[node name="Energy" type="ProgressBar" parent="UI/Control/TopBar/Grid" unique_id=940759255]
+[node name="Energy" type="ProgressBar" parent="UI/Control/VBoxContainer/TopBar/Grid" unique_id=940759255]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -78,12 +90,12 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_a0t2l")
 value = 49.91
 show_percentage = false
 
-[node name="Label3" type="Label" parent="UI/Control/TopBar/Grid" unique_id=1256314247]
+[node name="Label3" type="Label" parent="UI/Control/VBoxContainer/TopBar/Grid" unique_id=1256314247]
 layout_mode = 2
 text = "Progress"
 label_settings = SubResource("LabelSettings_g6veu")
 
-[node name="Progress" type="ProgressBar" parent="UI/Control/TopBar/Grid" unique_id=1799133232]
+[node name="Progress" type="ProgressBar" parent="UI/Control/VBoxContainer/TopBar/Grid" unique_id=1799133232]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -92,3 +104,46 @@ theme_override_styles/background = SubResource("StyleBoxFlat_1g0dp")
 theme_override_styles/fill = SubResource("StyleBoxFlat_a0t2l")
 value = 19.35
 show_percentage = false
+
+[node name="HBox" type="HBoxContainer" parent="UI/Control/VBoxContainer" unique_id=512127311]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LeftPanel" type="VBoxContainer" parent="UI/Control/VBoxContainer/HBox" unique_id=1643222763]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control" type="Control" parent="UI/Control/VBoxContainer/HBox/LeftPanel" unique_id=132823453]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="UI/Control/VBoxContainer/HBox/LeftPanel/Control" unique_id=1037499014]
+layout_mode = 0
+offset_left = 223.0
+offset_top = 206.0
+offset_right = 263.0
+offset_bottom = 229.0
+text = "awdadawd"
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="UI/Control/VBoxContainer/HBox/LeftPanel" unique_id=1161078195]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BossTracker" type="PanelContainer" parent="UI/Control/VBoxContainer/HBox/LeftPanel/AspectRatioContainer" unique_id=2031681873]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="UI/Control/VBoxContainer/HBox/LeftPanel/AspectRatioContainer/BossTracker" unique_id=61656204]
+layout_mode = 2
+
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="UI/Control/VBoxContainer/HBox" unique_id=1909195518]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.5
+ratio = 1.7778
+
+[node name="Screen" type="PanelContainer" parent="UI/Control/VBoxContainer/HBox/AspectRatioContainer" unique_id=1453577145]
+custom_minimum_size = Vector2(192, 108)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_g3mwp")
