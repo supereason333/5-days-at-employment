@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://ccuv52nbiseuw"]
 
+[ext_resource type="Texture2D" uid="uid://cu5oh0qcjpakw" path="res://assets/background.jpeg" id="2_ei2s5"]
+[ext_resource type="Script" uid="uid://dayxxsb0u0t0n" path="res://scripts/fake_window.gd" id="3_43ocd"]
+[ext_resource type="Texture2D" uid="uid://blonujmefadus" path="res://assets/work.png" id="3_u8nhc"]
 [ext_resource type="Script" uid="uid://bff077jmfftu6" path="res://scripts/top_bar.gd" id="35_5bs7n"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_26ul0"]
@@ -20,7 +23,20 @@ border_width_left = 25
 border_width_top = 25
 border_width_right = 25
 border_width_bottom = 25
-border_color = Color(0.46484375, 0.46484375, 0.46484375, 1)
+border_color = Color(0.21875, 0.21875, 0.21875, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ei2s5"]
+bg_color = Color(0.14154348, 0.15787221, 0.171875, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hsito"]
+bg_color = Color(0.26953125, 0.26953125, 0.26953125, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.26953125, 0.26953125, 0.26953125, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lcnwv"]
 
 [node name="Office" type="Control" unique_id=1294841056]
 layout_mode = 3
@@ -35,39 +51,36 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 1.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 25
-theme_override_constants/margin_top = 25
-theme_override_constants/margin_right = 25
-theme_override_constants/margin_bottom = 25
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
 
 [node name="Control" type="Control" parent="UI" unique_id=1131627353]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/Control" unique_id=235709635]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+[node name="TopBar" type="HBoxContainer" parent="UI/Control" unique_id=774292921]
+layout_mode = 0
+offset_right = 1890.0
+offset_bottom = 92.0
 grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TopBar" type="HBoxContainer" parent="UI/Control/VBoxContainer" unique_id=774292921]
-layout_mode = 2
 mouse_filter = 2
 script = ExtResource("35_5bs7n")
 
-[node name="TimeLabel" type="Label" parent="UI/Control/VBoxContainer/TopBar" unique_id=810326902]
+[node name="TimeLabel" type="Label" parent="UI/Control/TopBar" unique_id=810326902]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "10am"
 label_settings = SubResource("LabelSettings_26ul0")
 vertical_alignment = 1
 
-[node name="Grid" type="GridContainer" parent="UI/Control/VBoxContainer/TopBar" unique_id=813284865]
+[node name="Grid" type="GridContainer" parent="UI/Control/TopBar" unique_id=813284865]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 3.0
@@ -75,27 +88,27 @@ mouse_filter = 2
 theme_override_constants/h_separation = 20
 columns = 2
 
-[node name="Label2" type="Label" parent="UI/Control/VBoxContainer/TopBar/Grid" unique_id=554703831]
+[node name="Label2" type="Label" parent="UI/Control/TopBar/Grid" unique_id=554703831]
 layout_mode = 2
 text = "Energy"
 label_settings = SubResource("LabelSettings_g6veu")
 
-[node name="Energy" type="ProgressBar" parent="UI/Control/VBoxContainer/TopBar/Grid" unique_id=940759255]
+[node name="Energy" type="ProgressBar" parent="UI/Control/TopBar/Grid" unique_id=940759255]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_1g0dp")
 theme_override_styles/fill = SubResource("StyleBoxFlat_a0t2l")
-value = 49.91
+value = 49.93
 show_percentage = false
 
-[node name="Label3" type="Label" parent="UI/Control/VBoxContainer/TopBar/Grid" unique_id=1256314247]
+[node name="Label3" type="Label" parent="UI/Control/TopBar/Grid" unique_id=1256314247]
 layout_mode = 2
 text = "Progress"
 label_settings = SubResource("LabelSettings_g6veu")
 
-[node name="Progress" type="ProgressBar" parent="UI/Control/VBoxContainer/TopBar/Grid" unique_id=1799133232]
+[node name="Progress" type="ProgressBar" parent="UI/Control/TopBar/Grid" unique_id=1799133232]
 custom_minimum_size = Vector2(0, 40)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -105,45 +118,158 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_a0t2l")
 value = 19.35
 show_percentage = false
 
-[node name="HBox" type="HBoxContainer" parent="UI/Control/VBoxContainer" unique_id=512127311]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="LeftPanel" type="VBoxContainer" parent="UI/Control/VBoxContainer/HBox" unique_id=1643222763]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Control" type="Control" parent="UI/Control/VBoxContainer/HBox/LeftPanel" unique_id=132823453]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Label" type="Label" parent="UI/Control/VBoxContainer/HBox/LeftPanel/Control" unique_id=1037499014]
-layout_mode = 0
-offset_left = 223.0
-offset_top = 206.0
-offset_right = 263.0
-offset_bottom = 229.0
-text = "awdadawd"
-
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="UI/Control/VBoxContainer/HBox/LeftPanel" unique_id=1161078195]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="BossTracker" type="PanelContainer" parent="UI/Control/VBoxContainer/HBox/LeftPanel/AspectRatioContainer" unique_id=2031681873]
-layout_mode = 2
-
-[node name="Control" type="Control" parent="UI/Control/VBoxContainer/HBox/LeftPanel/AspectRatioContainer/BossTracker" unique_id=61656204]
-layout_mode = 2
-
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="UI/Control/VBoxContainer/HBox" unique_id=1909195518]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-size_flags_stretch_ratio = 2.5
-ratio = 1.7778
-
-[node name="Screen" type="PanelContainer" parent="UI/Control/VBoxContainer/HBox/AspectRatioContainer" unique_id=1453577145]
+[node name="Screen" type="PanelContainer" parent="UI/Control" unique_id=1453577145]
 custom_minimum_size = Vector2(192, 108)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1348.0
+offset_top = -758.24036
+grow_horizontal = 0
+grow_vertical = 0
 size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxFlat_g3mwp")
+
+[node name="Background" type="TextureRect" parent="UI/Control/Screen" unique_id=1562884841]
+layout_mode = 2
+texture = ExtResource("2_ei2s5")
+expand_mode = 2
+metadata/_edit_lock_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Control/Screen" unique_id=1191539974]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="TopPanel" type="PanelContainer" parent="UI/Control/Screen/VBoxContainer" unique_id=627219814]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ei2s5")
+
+[node name="Label" type="Label" parent="UI/Control/Screen/VBoxContainer/TopPanel" unique_id=527738941]
+layout_mode = 2
+text = "awdada"
+
+[node name="Label2" type="Label" parent="UI/Control/Screen/VBoxContainer/TopPanel" unique_id=1671333284]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "00:00"
+
+[node name="MainDisp" type="Control" parent="UI/Control/Screen/VBoxContainer" unique_id=1746211241]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FakeWindow" type="VBoxContainer" parent="UI/Control/Screen/VBoxContainer/MainDisp" unique_id=805717530]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+script = ExtResource("3_43ocd")
+
+[node name="TopBar" type="PanelContainer" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" unique_id=1791463682]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hsito")
+
+[node name="Label" type="Label" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/TopBar" unique_id=2116864471]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "name"
+
+[node name="Close" type="Button" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/TopBar" unique_id=1069817740]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "x"
+
+[node name="Body" type="PanelContainer" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" unique_id=1001453445]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_lcnwv")
+
+[node name="Tabs" type="TabContainer" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Body" unique_id=1337919028]
+layout_mode = 2
+tabs_visible = false
+deselect_enabled = true
+
+[node name="Work" type="Control" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Body/Tabs" unique_id=1537985298]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Label" type="Label" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Body/Tabs/Work" unique_id=1454322382]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Work"
+
+[node name="Internet" type="Control" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Body/Tabs" unique_id=1912428972]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Label" type="Label" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Body/Tabs/Internet" unique_id=2120480604]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Something"
+
+[node name="Teams" type="Control" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Body/Tabs" unique_id=2129964744]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Label" type="Label" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Body/Tabs/Teams" unique_id=1515694352]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Else"
+
+[node name="WorkButton" type="TextureButton" parent="UI/Control/Screen/VBoxContainer/MainDisp" unique_id=1585901821]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 64.24036
+offset_right = 175.0
+offset_bottom = 173.24036
+texture_normal = ExtResource("3_u8nhc")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="UI/Control/Screen/VBoxContainer/MainDisp/WorkButton" unique_id=1012485646]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "work"
+horizontal_alignment = 1
+
+[node name="BottomPanel" type="PanelContainer" parent="UI/Control/Screen/VBoxContainer" unique_id=356779743]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="UI/Control/Screen/VBoxContainer/BottomPanel" unique_id=685297457]
+layout_mode = 2
+text = "productive os"
+
+[node name="BossTracker" type="PanelContainer" parent="UI/Control" unique_id=2031681873]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -496.0
+offset_right = 496.0
+grow_vertical = 0
+
+[connection signal="pressed" from="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/TopBar/Close" to="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" method="close"]
+[connection signal="pressed" from="UI/Control/Screen/VBoxContainer/MainDisp/WorkButton" to="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" method="open" binds= [0]]

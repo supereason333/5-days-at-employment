@@ -1,11 +1,16 @@
 extends Node
 
-var working := false
+signal day_finished
+
+var working := true
 
 var time := 0.0
 
 var work_progress := 0.0
 var work_energy := 0.0
+
+func _ready() -> void:
+	start_day()
 
 func start_day() -> void:
 	work_progress = 0
@@ -15,3 +20,6 @@ func start_day() -> void:
 func _process(dt: float) -> void:
 	if working:
 		time += dt
+		if time >= 480:	# 8 * 60
+			day_finished.emit()
+			working = false
