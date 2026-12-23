@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://3dic3l6r4fay"]
+
+[ext_resource type="Script" uid="uid://bnsg1fbdslww7" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://ductogp2e2m6k" path="res://scripts/interact_ray.gd" id="2_g2els"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_g2els"]
+friction = 0.5
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_u8vuu"]
+radius = 0.32226563
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8vuu"]
+radius = 0.32226563
+
+[node name="Player" type="RigidBody3D" unique_id=1361502416]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+physics_material_override = SubResource("PhysicsMaterial_g2els")
+script = ExtResource("1_3vyb7")
+
+[node name="Rotate" type="Node3D" parent="." unique_id=1176126286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7307272, 0)
+
+[node name="Tilt" type="Node3D" parent="Rotate" unique_id=1945574272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.23627031, 0)
+
+[node name="Camera" type="Camera3D" parent="Rotate/Tilt" unique_id=1053696213]
+unique_name_in_owner = true
+current = true
+
+[node name="InteractRay" type="RayCast3D" parent="Rotate/Tilt" unique_id=936499207]
+target_position = Vector3(0, 0, -2)
+collision_mask = 2
+collide_with_areas = true
+collide_with_bodies = false
+script = ExtResource("2_g2els")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1627594291]
+mesh = SubResource("CapsuleMesh_u8vuu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1448091479]
+visible = false
+shape = SubResource("CapsuleShape3D_u8vuu")
