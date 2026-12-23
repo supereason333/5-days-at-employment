@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://805cawv7g7st"]
-
-[ext_resource type="PackedScene" uid="uid://mt08ofcn7n1x" path="res://assets/models/ceiling-lowpoly-fluorescent-lamps-with-diffuser/source/Fluorescent_lamps.glb" id="1_lffet"]
-
-[node name="Fluorescent_lamps" unique_id=991904436 instance=ExtResource("1_lffet")]

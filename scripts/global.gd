@@ -1,7 +1,5 @@
 extends Node
 
-var player:Player
-
 var working := false
 
 var time := 0.0
