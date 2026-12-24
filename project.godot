@@ -14,9 +14,14 @@ config/name="5 days at employment"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://ox2ksx81xxo6"
+
 [autoload]
 
 Global="*uid://dw1sjc2fksmhd"
+MailService="*uid://dmcxpre45vwit"
 
 [display]
 

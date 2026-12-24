@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://cxwxxm1mjikex"]
 
 [ext_resource type="Theme" uid="uid://bs3vdve7nr8ox" path="res://resources/email_theme.tres" id="1_kdhib"]
+[ext_resource type="Script" uid="uid://676jxjoxdfm2" path="res://scripts/computer/email.gd" id="2_kq6fq"]
 [ext_resource type="Texture2D" uid="uid://ciam04ycouya2" path="res://assets/email.png" id="2_wxexw"]
 [ext_resource type="PackedScene" uid="uid://ca5crmhkrwclb" path="res://scenes/computer/email_message.tscn" id="3_kc8ge"]
+[ext_resource type="Script" uid="uid://6e6asooihi8y" path="res://scripts/computer/email_message_disp.gd" id="5_mpofa"]
+[ext_resource type="Script" uid="uid://cfs61maesf64c" path="res://scripts/computer/email_compose_disp.gd" id="6_u67qj"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dgsvb"]
 bg_color = Color(0.064453125, 0.064453125, 0.064453125, 1)
@@ -13,6 +16,8 @@ bg_color = Color(0.25390625, 0.25390625, 0.25390625, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rmqo5"]
 bg_color = Color(0.29101563, 0.29101563, 0.29101563, 1)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kc8ge"]
+
 [node name="Email" type="PanelContainer" unique_id=657309399]
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,6 +26,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_kdhib")
 theme_override_styles/panel = SubResource("StyleBoxFlat_dgsvb")
+script = ExtResource("2_kq6fq")
 metadata/_tab_index = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=2027932907]
@@ -43,6 +49,12 @@ stretch_mode = 5
 [node name="Label" type="Label" parent="MarginContainer/MainSplit/LeftMenu" unique_id=1761360247]
 layout_mode = 2
 text = "Email (the best email service)"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="MarginContainer/MainSplit/LeftMenu" unique_id=616183499]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+text = "Compose"
 
 [node name="MainInbox" type="PanelContainer" parent="MarginContainer/MainSplit" unique_id=1751008561]
 layout_mode = 2
@@ -67,7 +79,7 @@ layout_mode = 2
 
 [node name="Button" type="Button" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/HBoxContainer" unique_id=329548914]
 layout_mode = 2
-text = "Delete selected (0)"
+text = "Delete selected"
 
 [node name="InboxScroll" type="ScrollContainer" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer" unique_id=1253349861]
 layout_mode = 2
@@ -78,89 +90,138 @@ horizontal_scroll_mode = 0
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer" unique_id=796839280]
+[node name="InboxMain" type="VBoxContainer" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer" unique_id=796839280]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+reverse_sort = true
 
-[node name="Message" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=199928177 instance=ExtResource("3_kc8ge")]
+[node name="Message" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=199928177 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message2" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=834500604 instance=ExtResource("3_kc8ge")]
+[node name="Message2" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=834500604 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message3" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=1997096008 instance=ExtResource("3_kc8ge")]
+[node name="Message3" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=1997096008 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message4" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=743057284 instance=ExtResource("3_kc8ge")]
+[node name="Message4" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=743057284 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message5" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=1219899607 instance=ExtResource("3_kc8ge")]
+[node name="Message5" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=1219899607 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message6" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=244502494 instance=ExtResource("3_kc8ge")]
+[node name="Message6" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=244502494 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message7" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=1915299793 instance=ExtResource("3_kc8ge")]
+[node name="Message7" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=1915299793 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message8" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=210973405 instance=ExtResource("3_kc8ge")]
+[node name="Message8" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=210973405 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message9" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=589736516 instance=ExtResource("3_kc8ge")]
+[node name="Message9" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=589736516 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message10" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=1298238682 instance=ExtResource("3_kc8ge")]
+[node name="Message10" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=1298238682 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message11" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=1414614631 instance=ExtResource("3_kc8ge")]
+[node name="Message11" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=1414614631 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message12" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=775195628 instance=ExtResource("3_kc8ge")]
+[node name="Message12" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=775195628 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message13" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=2009488949 instance=ExtResource("3_kc8ge")]
+[node name="Message13" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=2009488949 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message14" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=939121973 instance=ExtResource("3_kc8ge")]
+[node name="Message14" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=939121973 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message15" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=170871273 instance=ExtResource("3_kc8ge")]
+[node name="Message15" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=170871273 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message16" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=1220476227 instance=ExtResource("3_kc8ge")]
+[node name="Message16" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=1220476227 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message17" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=2109594374 instance=ExtResource("3_kc8ge")]
+[node name="Message17" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=2109594374 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message18" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=1638028917 instance=ExtResource("3_kc8ge")]
+[node name="Message18" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=1638028917 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message19" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=318512322 instance=ExtResource("3_kc8ge")]
+[node name="Message19" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=318512322 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message20" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=197552031 instance=ExtResource("3_kc8ge")]
+[node name="Message20" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=197552031 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message21" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=2105158965 instance=ExtResource("3_kc8ge")]
+[node name="Message21" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=2105158965 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message22" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=255007964 instance=ExtResource("3_kc8ge")]
+[node name="Message22" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=255007964 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message23" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=717305175 instance=ExtResource("3_kc8ge")]
+[node name="Message23" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=717305175 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message24" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=938484306 instance=ExtResource("3_kc8ge")]
+[node name="Message24" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=938484306 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
-[node name="Message25" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/VBoxContainer" unique_id=690492363 instance=ExtResource("3_kc8ge")]
+[node name="Message25" parent="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/InboxMain" unique_id=690492363 instance=ExtResource("3_kc8ge")]
+layout_mode = 2
+
+[node name="Sent" type="PanelContainer" parent="MarginContainer/MainSplit" unique_id=476602834]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MainSplit/Sent" unique_id=1395354550]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MainSplit/Sent/MarginContainer" unique_id=794764118]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/MainSplit/Sent/MarginContainer/VBoxContainer" unique_id=2093964805]
+layout_mode = 2
+text = "Sent"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MainSplit/Sent/MarginContainer/VBoxContainer" unique_id=363341046]
+layout_mode = 2
+
+[node name="SelectAllCheck" type="CheckBox" parent="MarginContainer/MainSplit/Sent/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1121654793]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MarginContainer/MainSplit/Sent/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1986831661]
+layout_mode = 2
+text = "Delete selected"
+
+[node name="InboxScroll" type="ScrollContainer" parent="MarginContainer/MainSplit/Sent/MarginContainer/VBoxContainer" unique_id=890799960]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MainSplit/Sent/MarginContainer/VBoxContainer/InboxScroll" unique_id=949677777]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SentMain" type="VBoxContainer" parent="MarginContainer/MainSplit/Sent/MarginContainer/VBoxContainer/InboxScroll/MarginContainer" unique_id=1533396972]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+reverse_sort = true
+
+[node name="Message" parent="MarginContainer/MainSplit/Sent/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/SentMain" unique_id=70275828 instance=ExtResource("3_kc8ge")]
+layout_mode = 2
+
+[node name="Message2" parent="MarginContainer/MainSplit/Sent/MarginContainer/VBoxContainer/InboxScroll/MarginContainer/SentMain" unique_id=961458550 instance=ExtResource("3_kc8ge")]
 layout_mode = 2
 
 [node name="MessageDisp" type="MarginContainer" parent="." unique_id=372976957]
-visible = false
 layout_mode = 2
+script = ExtResource("5_mpofa")
 
 [node name="PanelContainer" type="PanelContainer" parent="MessageDisp" unique_id=656537810]
 layout_mode = 2
@@ -169,13 +230,6 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_kc8ge")
 [node name="MarginContainer" type="MarginContainer" parent="MessageDisp/PanelContainer" unique_id=436937811]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="MessageDisp/PanelContainer/MarginContainer" unique_id=688703419]
-custom_minimum_size = Vector2(40, 40)
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 0
-text = "x"
-
 [node name="VBoxContainer" type="VBoxContainer" parent="MessageDisp/PanelContainer/MarginContainer" unique_id=269395649]
 layout_mode = 2
 
@@ -183,10 +237,7 @@ layout_mode = 2
 layout_mode = 2
 text = "Subject"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MessageDisp/PanelContainer/MarginContainer/VBoxContainer" unique_id=1822190379]
-layout_mode = 2
-
-[node name="From" type="Label" parent="MessageDisp/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=442643829]
+[node name="From" type="Label" parent="MessageDisp/PanelContainer/MarginContainer/VBoxContainer" unique_id=442643829]
 layout_mode = 2
 text = "From: John"
 
@@ -302,3 +353,78 @@ sd"
 [node name="Control2" type="Control" parent="MessageDisp/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/MainMessage" unique_id=15385193]
 layout_mode = 2
 size_flags_horizontal = 3
+
+[node name="Close" type="Button" parent="MessageDisp/PanelContainer/MarginContainer" unique_id=688703419]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "x"
+
+[node name="ComposeDisp" type="MarginContainer" parent="." unique_id=1681600155]
+visible = false
+layout_mode = 2
+script = ExtResource("6_u67qj")
+
+[node name="PanelContainer" type="PanelContainer" parent="ComposeDisp" unique_id=1973379563]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kc8ge")
+
+[node name="MarginContainer" type="MarginContainer" parent="ComposeDisp/PanelContainer" unique_id=1611653480]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ComposeDisp/PanelContainer/MarginContainer" unique_id=1505075384]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ComposeDisp/PanelContainer/MarginContainer/VBoxContainer" unique_id=1923373753]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ComposeDisp/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1956185653]
+layout_mode = 2
+text = "Compose message"
+
+[node name="Control" type="Control" parent="ComposeDisp/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1451751320]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Close" type="Button" parent="ComposeDisp/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=803448336]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "x"
+
+[node name="Subject" type="LineEdit" parent="ComposeDisp/PanelContainer/MarginContainer/VBoxContainer" unique_id=1119698040]
+layout_mode = 2
+placeholder_text = "Subject"
+
+[node name="To" type="LineEdit" parent="ComposeDisp/PanelContainer/MarginContainer/VBoxContainer" unique_id=191020835]
+layout_mode = 2
+placeholder_text = "To"
+
+[node name="TextEdit" type="TextEdit" parent="ComposeDisp/PanelContainer/MarginContainer/VBoxContainer" unique_id=358194556]
+layout_mode = 2
+size_flags_vertical = 3
+placeholder_text = "Enter message"
+
+[node name="PanelContainer" type="PanelContainer" parent="ComposeDisp/PanelContainer/MarginContainer/VBoxContainer" unique_id=1490057591]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_kc8ge")
+
+[node name="Label" type="Label" parent="ComposeDisp/PanelContainer/MarginContainer/VBoxContainer/PanelContainer" unique_id=27961382]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+text = "message"
+
+[node name="Send" type="Button" parent="ComposeDisp/PanelContainer/MarginContainer/VBoxContainer/PanelContainer" unique_id=1094861285]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Send"
+
+[connection signal="toggled" from="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/HBoxContainer/SelectAllCheck" to="." method="_select_all_inbox"]
+[connection signal="pressed" from="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/HBoxContainer/Button" to="." method="_delete_inbox_selected"]
+[connection signal="toggled" from="MarginContainer/MainSplit/Sent/MarginContainer/VBoxContainer/HBoxContainer/SelectAllCheck" to="." method="_select_all_sent"]
+[connection signal="pressed" from="MarginContainer/MainSplit/Sent/MarginContainer/VBoxContainer/HBoxContainer/Button" to="." method="_delete_sent_selected"]
+[connection signal="pressed" from="MessageDisp/PanelContainer/MarginContainer/Close" to="MessageDisp" method="close"]
