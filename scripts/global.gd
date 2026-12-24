@@ -9,6 +9,8 @@ var time := 0.0
 var work_progress := 0.0
 var work_energy := 0.0
 
+var current_computer_activity:StringName
+
 func _ready() -> void:
 	start_day()
 

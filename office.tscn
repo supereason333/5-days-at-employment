@@ -3,6 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://cu5oh0qcjpakw" path="res://assets/background.jpeg" id="2_ei2s5"]
 [ext_resource type="Script" uid="uid://dayxxsb0u0t0n" path="res://scripts/fake_window.gd" id="3_43ocd"]
 [ext_resource type="Texture2D" uid="uid://blonujmefadus" path="res://assets/work.png" id="3_u8nhc"]
+[ext_resource type="Texture2D" uid="uid://ciam04ycouya2" path="res://assets/email.png" id="5_lcnwv"]
+[ext_resource type="Texture2D" uid="uid://biscmdvmhwpvh" path="res://assets/messaging.png" id="6_4i814"]
+[ext_resource type="Texture2D" uid="uid://7hiyso5d0qs8" path="res://assets/browser.png" id="7_4i814"]
 [ext_resource type="Script" uid="uid://bff077jmfftu6" path="res://scripts/top_bar.gd" id="35_5bs7n"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_26ul0"]
@@ -36,7 +39,8 @@ border_width_right = 5
 border_width_bottom = 5
 border_color = Color(0.26953125, 0.26953125, 0.26953125, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lcnwv"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4i814"]
+bg_color = Color(0.43945313, 0.43945313, 0.43945313, 1)
 
 [node name="Office" type="Control" unique_id=1294841056]
 layout_mode = 3
@@ -151,7 +155,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_ei2s5")
 layout_mode = 2
 text = "awdada"
 
-[node name="Label2" type="Label" parent="UI/Control/Screen/VBoxContainer/TopPanel" unique_id=1671333284]
+[node name="Time" type="Label" parent="UI/Control/Screen/VBoxContainer/TopPanel" unique_id=1671333284]
 layout_mode = 2
 size_flags_horizontal = 8
 text = "00:00"
@@ -187,48 +191,56 @@ layout_mode = 2
 size_flags_horizontal = 8
 text = "x"
 
-[node name="Body" type="PanelContainer" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" unique_id=1001453445]
+[node name="Tabs" type="TabContainer" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" unique_id=1337919028]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_lcnwv")
-
-[node name="Tabs" type="TabContainer" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Body" unique_id=1337919028]
-layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4i814")
 tabs_visible = false
 deselect_enabled = true
 
-[node name="Work" type="Control" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Body/Tabs" unique_id=1537985298]
+[node name="Work" type="Control" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Tabs" unique_id=1537985298]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="Label" type="Label" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Body/Tabs/Work" unique_id=1454322382]
+[node name="Label" type="Label" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Tabs/Work" unique_id=1454322382]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 text = "Work"
 
-[node name="Internet" type="Control" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Body/Tabs" unique_id=1912428972]
+[node name="Email" type="Control" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Tabs" unique_id=1912428972]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="Label" type="Label" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Body/Tabs/Internet" unique_id=2120480604]
+[node name="Label" type="Label" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Tabs/Email" unique_id=2120480604]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
-text = "Something"
+text = "Email"
 
-[node name="Teams" type="Control" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Body/Tabs" unique_id=2129964744]
+[node name="Messages" type="Control" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Tabs" unique_id=2129964744]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
 
-[node name="Label" type="Label" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Body/Tabs/Teams" unique_id=1515694352]
+[node name="Label" type="Label" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Tabs/Messages" unique_id=1515694352]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
-text = "Else"
+text = "Messages"
+
+[node name="Internet" type="Control" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Tabs" unique_id=1165860018]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="Label" type="Label" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Tabs/Internet" unique_id=2089255014]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Internet"
 
 [node name="WorkButton" type="TextureButton" parent="UI/Control/Screen/VBoxContainer/MainDisp" unique_id=1585901821]
 layout_mode = 0
@@ -255,6 +267,81 @@ grow_vertical = 0
 text = "work"
 horizontal_alignment = 1
 
+[node name="EmailButton" type="TextureButton" parent="UI/Control/Screen/VBoxContainer/MainDisp" unique_id=1849547495]
+layout_mode = 0
+offset_left = 282.0
+offset_top = 64.24036
+offset_right = 391.0
+offset_bottom = 173.24036
+texture_normal = ExtResource("5_lcnwv")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="UI/Control/Screen/VBoxContainer/MainDisp/EmailButton" unique_id=471944023]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Email"
+horizontal_alignment = 1
+
+[node name="MessagingButton" type="TextureButton" parent="UI/Control/Screen/VBoxContainer/MainDisp" unique_id=1908458802]
+layout_mode = 0
+offset_left = 503.0
+offset_top = 64.24036
+offset_right = 612.0
+offset_bottom = 173.24036
+texture_normal = ExtResource("6_4i814")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="UI/Control/Screen/VBoxContainer/MainDisp/MessagingButton" unique_id=737679341]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Message coworkers"
+horizontal_alignment = 1
+
+[node name="MessagingButton2" type="TextureButton" parent="UI/Control/Screen/VBoxContainer/MainDisp" unique_id=963753457]
+layout_mode = 0
+offset_left = 716.0
+offset_top = 64.24036
+offset_right = 825.0
+offset_bottom = 173.24036
+texture_normal = ExtResource("7_4i814")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="UI/Control/Screen/VBoxContainer/MainDisp/MessagingButton2" unique_id=1577769558]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "internet"
+horizontal_alignment = 1
+
 [node name="BottomPanel" type="PanelContainer" parent="UI/Control/Screen/VBoxContainer" unique_id=356779743]
 layout_mode = 2
 
@@ -271,5 +358,16 @@ offset_top = -496.0
 offset_right = 496.0
 grow_vertical = 0
 
+[node name="Label" type="Label" parent="UI/Control" unique_id=1149173276]
+layout_mode = 0
+offset_left = 545.0
+offset_top = 1025.0
+offset_right = 724.0
+offset_bottom = 1048.0
+text = "compu-vision monitors"
+
 [connection signal="pressed" from="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/TopBar/Close" to="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" method="close"]
 [connection signal="pressed" from="UI/Control/Screen/VBoxContainer/MainDisp/WorkButton" to="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" method="open" binds= [0]]
+[connection signal="pressed" from="UI/Control/Screen/VBoxContainer/MainDisp/EmailButton" to="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" method="open" binds= [1]]
+[connection signal="pressed" from="UI/Control/Screen/VBoxContainer/MainDisp/MessagingButton" to="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" method="open" binds= [2]]
+[connection signal="pressed" from="UI/Control/Screen/VBoxContainer/MainDisp/MessagingButton2" to="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" method="open" binds= [3]]
