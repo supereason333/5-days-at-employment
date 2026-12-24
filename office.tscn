@@ -7,6 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://blonujmefadus" path="res://assets/work.png" id="6_3xqf3"]
 [ext_resource type="Texture2D" uid="uid://biscmdvmhwpvh" path="res://assets/messaging.png" id="6_4i814"]
 [ext_resource type="Texture2D" uid="uid://7hiyso5d0qs8" path="res://assets/browser.png" id="7_4i814"]
+[ext_resource type="Texture2D" uid="uid://pultmam1n321" path="res://assets/office.jpeg" id="9_lcwox"]
+[ext_resource type="Texture2D" uid="uid://bjewd6lkk206e" path="res://assets/boss_icon.png" id="10_3xqf3"]
+[ext_resource type="Script" uid="uid://bxojv2iiik8ge" path="res://scripts/boss_movement.gd" id="10_70x1r"]
 [ext_resource type="Script" uid="uid://bff077jmfftu6" path="res://scripts/top_bar.gd" id="35_5bs7n"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_26ul0"]
@@ -28,6 +31,10 @@ border_width_top = 25
 border_width_right = 25
 border_width_bottom = 25
 border_color = Color(0.21875, 0.21875, 0.21875, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ei2s5"]
 bg_color = Color(0.14154348, 0.15787221, 0.171875, 1)
@@ -348,11 +355,49 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -496.0
-offset_right = 496.0
+offset_top = -534.0
+offset_right = 534.0
 grow_vertical = 0
 
+[node name="TextureRect" type="TextureRect" parent="UI/Control/BossTracker" unique_id=1657487632]
+layout_mode = 2
+texture = ExtResource("9_lcwox")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Control" type="Control" parent="UI/Control/BossTracker" unique_id=1811493450]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="UI/Control/BossTracker/Control" unique_id=448388302]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 169.0
+offset_right = 177.0
+offset_bottom = 201.0
+color = Color(1, 0, 0, 0.67058825)
+
+[node name="BossMovement" type="Node2D" parent="UI/Control/BossTracker" unique_id=1056172340]
+script = ExtResource("10_70x1r")
+
+[node name="Boss" type="Sprite2D" parent="UI/Control/BossTracker/BossMovement" unique_id=452667534]
+position = Vector2(359, 223)
+scale = Vector2(0.12080537, 0.12080537)
+texture = ExtResource("10_3xqf3")
+
+[node name="OfficeDoor" type="Node2D" parent="UI/Control/BossTracker/BossMovement" unique_id=1376472351]
+position = Vector2(128, 293)
+
+[node name="Office" type="Node2D" parent="UI/Control/BossTracker/BossMovement" unique_id=1935175030]
+position = Vector2(128, 231)
+
+[node name="Corredor" type="Node2D" parent="UI/Control/BossTracker/BossMovement" unique_id=2113648295]
+position = Vector2(306, 293)
+
+[node name="BossDoor" type="Node2D" parent="UI/Control/BossTracker/BossMovement" unique_id=1367640775]
+position = Vector2(306, 244)
+
 [node name="Label" type="Label" parent="UI/Control" unique_id=1149173276]
+modulate = Color(0.44726563, 0.44726563, 0.44726563, 1)
 layout_mode = 0
 offset_left = 545.0
 offset_top = 1025.0

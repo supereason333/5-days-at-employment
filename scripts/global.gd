@@ -1,6 +1,8 @@
 extends Node
 
 signal day_finished
+signal boss_entered_office
+signal boss_exited_office
 
 var working := true
 
