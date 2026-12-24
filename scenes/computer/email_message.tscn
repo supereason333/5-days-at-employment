@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://ca5crmhkrwclb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kc8ge"]
+bg_color = Color(0.13867188, 0.13867188, 0.13867188, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.48632813, 0.48632813, 0.48632813, 1)
+
+[node name="Message" type="PanelContainer" unique_id=199928177]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 1.0
+offset_bottom = 27.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kc8ge")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=115919722]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1310703774]
+layout_mode = 2
+
+[node name="CheckBox" type="CheckBox" parent="MarginContainer/HBoxContainer" unique_id=1906316901]
+layout_mode = 2
+
+[node name="From" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1087709342]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Dave"
+
+[node name="Subject" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1291504796]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+text = "Car's extended warrenty"
+
+[node name="Button" type="Button" parent="MarginContainer/HBoxContainer" unique_id=383924248]
+layout_mode = 2
+text = "Open"

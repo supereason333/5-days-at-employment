@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://blonujmefadus" path="res://assets/work.png" id="6_3xqf3"]
 [ext_resource type="Texture2D" uid="uid://biscmdvmhwpvh" path="res://assets/messaging.png" id="6_4i814"]
 [ext_resource type="Texture2D" uid="uid://7hiyso5d0qs8" path="res://assets/browser.png" id="7_4i814"]
+[ext_resource type="PackedScene" uid="uid://cxwxxm1mjikex" path="res://scenes/computer/email.tscn" id="8_s0aar"]
+[ext_resource type="PackedScene" uid="uid://uc64xs7efmpg" path="res://scenes/computer/messages.tscn" id="9_gxl1f"]
 [ext_resource type="Texture2D" uid="uid://pultmam1n321" path="res://assets/office.jpeg" id="9_lcwox"]
 [ext_resource type="Texture2D" uid="uid://bjewd6lkk206e" path="res://assets/boss_icon.png" id="10_3xqf3"]
 [ext_resource type="Script" uid="uid://bxojv2iiik8ge" path="res://scripts/boss_movement.gd" id="10_70x1r"]
@@ -303,7 +305,7 @@ layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_4i814")
-current_tab = 2
+current_tab = 1
 tabs_visible = false
 deselect_enabled = true
 
@@ -318,26 +320,13 @@ offset_right = 40.0
 offset_bottom = 23.0
 text = "Work"
 
-[node name="Email" type="Control" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Tabs" unique_id=1912428972]
+[node name="Email" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Tabs" unique_id=227784768 instance=ExtResource("8_s0aar")]
+visible = true
+layout_mode = 2
+
+[node name="Messages" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Tabs" unique_id=944652532 instance=ExtResource("9_gxl1f")]
 visible = false
 layout_mode = 2
-metadata/_tab_index = 1
-
-[node name="Label" type="Label" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Tabs/Email" unique_id=2120480604]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-text = "Email"
-
-[node name="Messages" type="Control" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Tabs" unique_id=2129964744]
-layout_mode = 2
-metadata/_tab_index = 2
-
-[node name="Label" type="Label" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Tabs/Messages" unique_id=1515694352]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-text = "Messages"
 
 [node name="Internet" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Tabs" unique_id=1477600122 instance=ExtResource("4_wruqr")]
 visible = false
