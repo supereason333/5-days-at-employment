@@ -3,8 +3,8 @@ class_name UIEmailMessage
 
 signal open_message(msg: MailContents)
 
-@onready var from:Label = $MarginContainer/HBoxContainer/From
-@onready var subject:Label = $MarginContainer/HBoxContainer/Subject
+@onready var from:Label = $MarginContainer/HBoxContainer/VBoxContainer/From
+@onready var subject:Label = $MarginContainer/HBoxContainer/VBoxContainer/Subject
 @onready var check:CheckBox = $MarginContainer/HBoxContainer/CheckBox
 
 var selected := false:
@@ -12,13 +12,17 @@ var selected := false:
 		selected = value
 		check.button_pressed = value
 
+var sent := false	# if its displaying a sent or recieved message
 var message:MailContents = null
 
 func _ready() -> void:
 	if !message:
 		queue_free()
 		return
-	from.text = message.from
+	if sent:
+		from.text = "To: %s" % message.to
+	else:
+		from.text = "From: %s" % message.from
 	subject.text = message.subject
 
 func _view_pressed() -> void:

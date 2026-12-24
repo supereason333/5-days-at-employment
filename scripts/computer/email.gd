@@ -11,6 +11,7 @@ func _ready() -> void:
 
 func _on_mail_sent(mail: MailContents) -> void:
 	var new: UIEmailMessage = EMAIL_DISP.instantiate()
+	new.sent = true
 	new.message = mail
 	new.open_message.connect(open_mail)
 	sent.add_child(new)
@@ -45,3 +46,6 @@ func _select_all_inbox(toggled_on: bool) -> void:
 	for msg in inbox.get_children():
 		if msg is UIEmailMessage:
 			msg.selected = toggled_on
+
+func _on_composed_pressed() -> void:
+	$ComposeDisp.show()

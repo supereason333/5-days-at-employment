@@ -16,3 +16,9 @@ func _ready() -> void:
 	rerifjreo"""
 	await get_tree().create_timer(3).timeout
 	mail_recieved.emit(mail)
+
+func send_mail(mail: MailContents) -> void:
+	mail_sent.emit(mail)
+
+func recieve_mail(mail: MailContents) -> void:
+	mail_recieved.emit(mail)

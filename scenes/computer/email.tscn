@@ -241,6 +241,10 @@ text = "Subject"
 layout_mode = 2
 text = "From: John"
 
+[node name="To" type="Label" parent="MessageDisp/PanelContainer/MarginContainer/VBoxContainer" unique_id=899229635]
+layout_mode = 2
+text = "To: Jane"
+
 [node name="ScrollContainer" type="ScrollContainer" parent="MessageDisp/PanelContainer/MarginContainer/VBoxContainer" unique_id=1778429052]
 layout_mode = 2
 size_flags_vertical = 3
@@ -402,7 +406,7 @@ placeholder_text = "Subject"
 layout_mode = 2
 placeholder_text = "To"
 
-[node name="TextEdit" type="TextEdit" parent="ComposeDisp/PanelContainer/MarginContainer/VBoxContainer" unique_id=358194556]
+[node name="Body" type="TextEdit" parent="ComposeDisp/PanelContainer/MarginContainer/VBoxContainer" unique_id=358194556]
 layout_mode = 2
 size_flags_vertical = 3
 placeholder_text = "Enter message"
@@ -411,7 +415,7 @@ placeholder_text = "Enter message"
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_kc8ge")
 
-[node name="Label" type="Label" parent="ComposeDisp/PanelContainer/MarginContainer/VBoxContainer/PanelContainer" unique_id=27961382]
+[node name="ErrLabel" type="Label" parent="ComposeDisp/PanelContainer/MarginContainer/VBoxContainer/PanelContainer" unique_id=27961382]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 0
@@ -423,8 +427,17 @@ layout_mode = 2
 size_flags_horizontal = 8
 text = "Send"
 
+[node name="Timer" type="Timer" parent="ComposeDisp" unique_id=639970432]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="pressed" from="MarginContainer/MainSplit/LeftMenu/Button" to="." method="_on_composed_pressed"]
 [connection signal="toggled" from="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/HBoxContainer/SelectAllCheck" to="." method="_select_all_inbox"]
 [connection signal="pressed" from="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/HBoxContainer/Button" to="." method="_delete_inbox_selected"]
 [connection signal="toggled" from="MarginContainer/MainSplit/Sent/MarginContainer/VBoxContainer/HBoxContainer/SelectAllCheck" to="." method="_select_all_sent"]
 [connection signal="pressed" from="MarginContainer/MainSplit/Sent/MarginContainer/VBoxContainer/HBoxContainer/Button" to="." method="_delete_sent_selected"]
 [connection signal="pressed" from="MessageDisp/PanelContainer/MarginContainer/Close" to="MessageDisp" method="close"]
+[connection signal="visibility_changed" from="ComposeDisp" to="ComposeDisp" method="_on_visibility_changed"]
+[connection signal="pressed" from="ComposeDisp/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Close" to="ComposeDisp" method="_on_close_pressed"]
+[connection signal="pressed" from="ComposeDisp/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/Send" to="ComposeDisp" method="_on_send_pressed"]
+[connection signal="timeout" from="ComposeDisp/Timer" to="ComposeDisp/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/ErrLabel" method="hide"]
