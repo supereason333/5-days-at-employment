@@ -9,8 +9,8 @@ signal day_started(day:int)
 @export var day4_email:MailContents
 @export var day5_email:MailContents
 
-
 var day := 0	# 0 means not running
+var tasks:Array[WorkTask]
 
 func _ready() -> void:
 	Global.day_finished.connect(_day_finished)
@@ -39,7 +39,7 @@ func day_1() -> void:
 	MailService.recieve_mail(day1_email)
 	await wait(5)
 	MailService.recieve_mail(welcome_email)
-
+	new_task(VerificationTask.new())
 
 func day_2() -> void:
 	day_started.emit(2)
@@ -67,3 +67,12 @@ func day_5() -> void:
 
 func wait(t: float) -> void:
 	await get_tree().create_timer(t).timeout
+
+func new_task(task:WorkTask) -> void:
+	task.completed.connect(task_completed.bind(task))
+	task.initialize()
+	tasks.append(task)
+
+func task_completed(task:WorkTask) -> void:
+	tasks.erase(task)
+	print("completed task %s" % task)

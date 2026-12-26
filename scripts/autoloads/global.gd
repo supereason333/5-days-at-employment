@@ -1,5 +1,43 @@
 extends Node
 
+const TLDS:Array[StringName] = [
+	&"net",
+	&"com",
+	&"org",
+	&"xyz",
+	&"io"
+]
+
+const SIGNOFFS:Array[String] = [
+	"Best",
+	"Regards",
+	"Best regards",
+	"Thanks"
+]
+
+const GREETINGS:Array[String] = [
+	"Hey",
+	"Afternoon",
+	"Morning",
+	"Wazzup",
+	"Whats cooking"
+]
+
+const NAMES:Array[StringName] = [
+	&"John",
+	&"Jamal",
+	&"Jamie",
+	&"Joshua",
+	&"Jamelia",
+	&"Jackson",
+	&"Emily",
+	&"Lucy",
+	&"Sophia",
+	&"Greta",
+	&"Richard",
+	&"Robert",
+]
+
 signal day_finished
 signal boss_entered_office
 signal boss_exited_office
@@ -27,3 +65,6 @@ func _process(dt: float) -> void:
 		if time >= 480:	# 8 * 60
 			day_finished.emit()
 			working = false
+
+func rand_arr(arr:Array):
+	return arr[randi_range(0, arr.size() - 1)]

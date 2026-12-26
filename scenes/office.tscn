@@ -53,26 +53,6 @@ border_color = Color(0.26953125, 0.26953125, 0.26953125, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4i814"]
 bg_color = Color(0.43945313, 0.43945313, 0.43945313, 1)
 
-[sub_resource type="Animation" id="Animation_ujkv6"]
-resource_name = "new_animation"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:process_priority")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
-"update": 1,
-"values": []
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_k578b"]
-_data = {
-&"new_animation": SubResource("Animation_ujkv6")
-}
-
 [node name="Office" type="Control" unique_id=1294841056]
 layout_mode = 3
 anchors_preset = 15
@@ -417,8 +397,12 @@ offset_right = 724.0
 offset_bottom = 1048.0
 text = "compu-vision monitors"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1387252237]
-libraries/ = SubResource("AnimationLibrary_k578b")
+[node name="Notepad" type="TextEdit" parent="UI/Control" unique_id=283026955]
+layout_mode = 1
+offset_top = 117.0
+offset_right = 534.0
+offset_bottom = 508.0
+placeholder_text = "Notes"
 
 [connection signal="pressed" from="UI/Control/Screen/VBoxContainer/MainDisp/WorkButton" to="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" method="open" binds= [0]]
 [connection signal="pressed" from="UI/Control/Screen/VBoxContainer/MainDisp/EmailButton" to="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" method="open" binds= [1]]
