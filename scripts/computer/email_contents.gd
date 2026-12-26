@@ -1,6 +1,7 @@
+extends Resource
 class_name MailContents
 
-var from:String = "mc@employment.net"
-var to:String = "mc@employment.net"
-var subject:String
-var contents:String
+@export var from:String = "mc@employment.net"
+@export var to:String = "mc@employment.net"
+@export var subject:String
+@export_multiline() var contents:String

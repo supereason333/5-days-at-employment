@@ -220,6 +220,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="MessageDisp" type="MarginContainer" parent="." unique_id=372976957]
+visible = false
 layout_mode = 2
 script = ExtResource("5_mpofa")
 
@@ -353,6 +354,7 @@ da
 dwa
 
 sd"
+autowrap_mode = 3
 
 [node name="Control2" type="Control" parent="MessageDisp/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/MainMessage" unique_id=15385193]
 layout_mode = 2

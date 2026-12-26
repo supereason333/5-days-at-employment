@@ -20,8 +20,9 @@ buses/default_bus_layout="uid://ox2ksx81xxo6"
 
 [autoload]
 
-Global="*uid://dw1sjc2fksmhd"
 MailService="*uid://dmcxpre45vwit"
+Global="*uid://b3j7k7v1xa2c3"
+GameRunner="*uid://q78d6wnc1ovt"
 
 [display]
 

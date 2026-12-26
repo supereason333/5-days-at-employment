@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b0snt4tcfffuq"]
+
+[ext_resource type="Texture2D" uid="uid://cu5oh0qcjpakw" path="res://assets/background.jpeg" id="1_qnxeh"]
+[ext_resource type="Texture2D" uid="uid://dybe1gg2mxhiv" path="res://icon.svg" id="2_wner2"]
+
+[node name="images" type="ColorRect" unique_id=1002995137]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=358647727]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_qnxeh")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1042487660]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -640.0
+offset_top = -480.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("2_wner2")

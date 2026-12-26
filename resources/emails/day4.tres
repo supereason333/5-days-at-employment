@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MailContents" format=3 uid="uid://2yjh8kqf0dia"]
+
+[ext_resource type="Script" uid="uid://b12mbv17d8mph" path="res://scripts/computer/email_contents.gd" id="1_bcu8b"]
+
+[resource]
+script = ExtResource("1_bcu8b")
+from = "Jeremy@employment.net"
+subject = "Day 4"
+contents = "Dear [worker],
+
+Welcome to day 4.
+
+Best,
+Jeremy"
+metadata/_custom_type_script = "uid://b12mbv17d8mph"

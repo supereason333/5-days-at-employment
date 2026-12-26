@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://3vvlj3tqqerf"]
+
+[ext_resource type="Script" uid="uid://cf6a17gjwak5o" path="res://scripts/not_work.gd" id="1_ngp2t"]
+
+[node name="NotWork" type="Control" unique_id=1414335584]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ngp2t")
+
+[node name="NextDay" type="Button" parent="." unique_id=1465643124]
+layout_mode = 0
+offset_left = 704.0
+offset_top = 396.0
+offset_right = 1171.0
+offset_bottom = 591.0
+text = "Go to bed"
+
+[connection signal="pressed" from="NextDay" to="." method="_on_next_day_pressed"]

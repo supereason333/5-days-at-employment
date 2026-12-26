@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://q78d6wnc1ovt"]
+
+[ext_resource type="Script" uid="uid://cybciuawtxy1h" path="res://scripts/autoloads/game_runner.gd" id="1_e0axv"]
+[ext_resource type="Resource" uid="uid://vdyfvfge5bft" path="res://resources/emails/welcome.tres" id="2_ul11i"]
+[ext_resource type="Resource" uid="uid://2sljg50evvqq" path="res://resources/emails/day1.tres" id="3_wwfcf"]
+[ext_resource type="Resource" uid="uid://ci3wqafrj00hj" path="res://resources/emails/day2.tres" id="4_wwy18"]
+[ext_resource type="Resource" uid="uid://bhvga74jc5ejd" path="res://resources/emails/day3.tres" id="5_rybs5"]
+[ext_resource type="Resource" uid="uid://2yjh8kqf0dia" path="res://resources/emails/day4.tres" id="6_vxlbt"]
+[ext_resource type="Resource" uid="uid://cep2fx4tq2lyj" path="res://resources/emails/day5.tres" id="7_drokc"]
+
+[node name="GameRunner" type="Node" unique_id=1063664748]
+script = ExtResource("1_e0axv")
+welcome_email = ExtResource("2_ul11i")
+day1_email = ExtResource("3_wwfcf")
+day2_email = ExtResource("4_wwy18")
+day3_email = ExtResource("5_rybs5")
+day4_email = ExtResource("6_vxlbt")
+day5_email = ExtResource("7_drokc")

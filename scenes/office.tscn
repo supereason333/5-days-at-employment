@@ -1,18 +1,19 @@
 [gd_scene format=3 uid="uid://ccuv52nbiseuw"]
 
-[ext_resource type="Texture2D" uid="uid://cu5oh0qcjpakw" path="res://assets/background.jpeg" id="2_ei2s5"]
-[ext_resource type="Script" uid="uid://dayxxsb0u0t0n" path="res://scripts/fake_window.gd" id="3_43ocd"]
-[ext_resource type="PackedScene" uid="uid://b6rei2ou6mnl6" path="res://scenes/computer/internet.tscn" id="4_wruqr"]
-[ext_resource type="Texture2D" uid="uid://ciam04ycouya2" path="res://assets/email.png" id="5_lcnwv"]
-[ext_resource type="Texture2D" uid="uid://blonujmefadus" path="res://assets/work.png" id="6_3xqf3"]
-[ext_resource type="Texture2D" uid="uid://biscmdvmhwpvh" path="res://assets/messaging.png" id="6_4i814"]
-[ext_resource type="Texture2D" uid="uid://7hiyso5d0qs8" path="res://assets/browser.png" id="7_4i814"]
-[ext_resource type="PackedScene" uid="uid://cxwxxm1mjikex" path="res://scenes/computer/email.tscn" id="8_s0aar"]
-[ext_resource type="PackedScene" uid="uid://uc64xs7efmpg" path="res://scenes/computer/messages.tscn" id="9_gxl1f"]
-[ext_resource type="Texture2D" uid="uid://pultmam1n321" path="res://assets/office.jpeg" id="9_lcwox"]
-[ext_resource type="Texture2D" uid="uid://bjewd6lkk206e" path="res://assets/boss_icon.png" id="10_3xqf3"]
-[ext_resource type="Script" uid="uid://bxojv2iiik8ge" path="res://scripts/boss_movement.gd" id="10_70x1r"]
-[ext_resource type="Script" uid="uid://bff077jmfftu6" path="res://scripts/top_bar.gd" id="35_5bs7n"]
+[ext_resource type="Script" uid="uid://chk4chus6k6i7" path="res://scripts/office.gd" id="1_ujkv6"]
+[ext_resource type="Script" uid="uid://bff077jmfftu6" path="res://scripts/top_bar.gd" id="2_k578b"]
+[ext_resource type="Texture2D" uid="uid://cu5oh0qcjpakw" path="res://assets/background.jpeg" id="3_07d2k"]
+[ext_resource type="Texture2D" uid="uid://blonujmefadus" path="res://assets/work.png" id="4_gnmmx"]
+[ext_resource type="Texture2D" uid="uid://ciam04ycouya2" path="res://assets/email.png" id="5_jp1e5"]
+[ext_resource type="Texture2D" uid="uid://biscmdvmhwpvh" path="res://assets/messaging.png" id="6_kviqm"]
+[ext_resource type="Texture2D" uid="uid://7hiyso5d0qs8" path="res://assets/browser.png" id="7_ja80a"]
+[ext_resource type="Script" uid="uid://dayxxsb0u0t0n" path="res://scripts/fake_window.gd" id="8_alkg7"]
+[ext_resource type="PackedScene" uid="uid://cxwxxm1mjikex" path="res://scenes/computer/email.tscn" id="9_3hjlj"]
+[ext_resource type="PackedScene" uid="uid://uc64xs7efmpg" path="res://scenes/computer/messages.tscn" id="10_qg43x"]
+[ext_resource type="PackedScene" uid="uid://b6rei2ou6mnl6" path="res://scenes/computer/internet.tscn" id="11_8ywr3"]
+[ext_resource type="Texture2D" uid="uid://pultmam1n321" path="res://assets/office.jpeg" id="12_t1nwb"]
+[ext_resource type="Script" uid="uid://bxojv2iiik8ge" path="res://scripts/boss_movement.gd" id="13_uwvu6"]
+[ext_resource type="Texture2D" uid="uid://bjewd6lkk206e" path="res://assets/boss_icon.png" id="14_7i2nt"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_26ul0"]
 font_size = 67
@@ -52,6 +53,26 @@ border_color = Color(0.26953125, 0.26953125, 0.26953125, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4i814"]
 bg_color = Color(0.43945313, 0.43945313, 0.43945313, 1)
 
+[sub_resource type="Animation" id="Animation_ujkv6"]
+resource_name = "new_animation"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:process_priority")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k578b"]
+_data = {
+&"new_animation": SubResource("Animation_ujkv6")
+}
+
 [node name="Office" type="Control" unique_id=1294841056]
 layout_mode = 3
 anchors_preset = 15
@@ -59,6 +80,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ujkv6")
 
 [node name="UI" type="MarginContainer" parent="." unique_id=872160871]
 layout_mode = 1
@@ -85,7 +107,7 @@ offset_right = 1890.0
 offset_bottom = 92.0
 grow_horizontal = 2
 mouse_filter = 2
-script = ExtResource("35_5bs7n")
+script = ExtResource("2_k578b")
 
 [node name="TimeLabel" type="Label" parent="UI/Control/TopBar" unique_id=810326902]
 layout_mode = 2
@@ -149,7 +171,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_g3mwp")
 
 [node name="Background" type="TextureRect" parent="UI/Control/Screen" unique_id=1562884841]
 layout_mode = 2
-texture = ExtResource("2_ei2s5")
+texture = ExtResource("3_07d2k")
 expand_mode = 2
 metadata/_edit_lock_ = true
 
@@ -180,7 +202,7 @@ offset_left = 66.0
 offset_top = 64.24036
 offset_right = 175.0
 offset_bottom = 173.24036
-texture_normal = ExtResource("6_3xqf3")
+texture_normal = ExtResource("4_gnmmx")
 ignore_texture_size = true
 stretch_mode = 0
 
@@ -205,7 +227,7 @@ offset_left = 282.0
 offset_top = 64.24036
 offset_right = 391.0
 offset_bottom = 173.24036
-texture_normal = ExtResource("5_lcnwv")
+texture_normal = ExtResource("5_jp1e5")
 ignore_texture_size = true
 stretch_mode = 0
 
@@ -230,7 +252,7 @@ offset_left = 503.0
 offset_top = 64.24036
 offset_right = 612.0
 offset_bottom = 173.24036
-texture_normal = ExtResource("6_4i814")
+texture_normal = ExtResource("6_kviqm")
 ignore_texture_size = true
 stretch_mode = 0
 
@@ -255,7 +277,7 @@ offset_left = 716.0
 offset_top = 64.24036
 offset_right = 825.0
 offset_bottom = 173.24036
-texture_normal = ExtResource("7_4i814")
+texture_normal = ExtResource("7_ja80a")
 ignore_texture_size = true
 stretch_mode = 0
 
@@ -275,6 +297,7 @@ text = "internet"
 horizontal_alignment = 1
 
 [node name="FakeWindow" type="VBoxContainer" parent="UI/Control/Screen/VBoxContainer/MainDisp" unique_id=805717530]
+visible = false
 z_index = 1
 layout_mode = 1
 anchors_preset = 15
@@ -282,8 +305,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme_override_constants/separation = 0
-script = ExtResource("3_43ocd")
+script = ExtResource("8_alkg7")
 
 [node name="TopBar" type="PanelContainer" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" unique_id=1791463682]
 layout_mode = 2
@@ -303,7 +327,7 @@ text = "x"
 [node name="Tabs" type="TabContainer" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" unique_id=1337919028]
 layout_mode = 2
 size_flags_vertical = 3
-mouse_filter = 0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_4i814")
 current_tab = 1
 tabs_visible = false
@@ -320,15 +344,14 @@ offset_right = 40.0
 offset_bottom = 23.0
 text = "Work"
 
-[node name="Email" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Tabs" unique_id=227784768 instance=ExtResource("8_s0aar")]
-visible = true
+[node name="Email" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Tabs" unique_id=227784768 instance=ExtResource("9_3hjlj")]
 layout_mode = 2
 
-[node name="Messages" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Tabs" unique_id=944652532 instance=ExtResource("9_gxl1f")]
+[node name="Messages" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Tabs" unique_id=944652532 instance=ExtResource("10_qg43x")]
 visible = false
 layout_mode = 2
 
-[node name="Internet" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Tabs" unique_id=1477600122 instance=ExtResource("4_wruqr")]
+[node name="Internet" parent="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/Tabs" unique_id=1477600122 instance=ExtResource("11_8ywr3")]
 visible = false
 layout_mode = 2
 
@@ -350,7 +373,7 @@ grow_vertical = 0
 
 [node name="TextureRect" type="TextureRect" parent="UI/Control/BossTracker" unique_id=1657487632]
 layout_mode = 2
-texture = ExtResource("9_lcwox")
+texture = ExtResource("12_t1nwb")
 expand_mode = 1
 stretch_mode = 5
 
@@ -366,12 +389,12 @@ offset_bottom = 201.0
 color = Color(1, 0, 0, 0.67058825)
 
 [node name="BossMovement" type="Node2D" parent="UI/Control/BossTracker" unique_id=1056172340]
-script = ExtResource("10_70x1r")
+script = ExtResource("13_uwvu6")
 
 [node name="Boss" type="Sprite2D" parent="UI/Control/BossTracker/BossMovement" unique_id=452667534]
 position = Vector2(359, 223)
 scale = Vector2(0.12080537, 0.12080537)
-texture = ExtResource("10_3xqf3")
+texture = ExtResource("14_7i2nt")
 
 [node name="OfficeDoor" type="Node2D" parent="UI/Control/BossTracker/BossMovement" unique_id=1376472351]
 position = Vector2(128, 293)
@@ -393,6 +416,9 @@ offset_top = 1025.0
 offset_right = 724.0
 offset_bottom = 1048.0
 text = "compu-vision monitors"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1387252237]
+libraries/ = SubResource("AnimationLibrary_k578b")
 
 [connection signal="pressed" from="UI/Control/Screen/VBoxContainer/MainDisp/WorkButton" to="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" method="open" binds= [0]]
 [connection signal="pressed" from="UI/Control/Screen/VBoxContainer/MainDisp/EmailButton" to="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" method="open" binds= [1]]

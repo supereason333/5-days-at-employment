@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://o1d7dtl4fmfi"]
+
+[ext_resource type="Texture2D" uid="uid://dybe1gg2mxhiv" path="res://icon.svg" id="1_7u3gh"]
+
+[node name="Home" type="ColorRect" unique_id=313923513]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.22070313, 0.22070313, 0.22070313, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=957089819]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="HBoxContainer" unique_id=512071359]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer" unique_id=1564636006]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 3.0
+
+[node name="PanelContainer" type="PanelContainer" parent="HBoxContainer/HBoxContainer" unique_id=151535478]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/HBoxContainer/PanelContainer" unique_id=1986001073]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/HBoxContainer/PanelContainer/MarginContainer" unique_id=54932956]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=250253651]
+layout_mode = 2
+text = "News"
+
+[node name="HSeparator" type="HSeparator" parent="HBoxContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1266997531]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="HBoxContainer/HBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=2061209427]
+layout_mode = 2
+text = "idk"
+
+[node name="PanelContainer2" type="PanelContainer" parent="HBoxContainer/HBoxContainer" unique_id=1873646812]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/HBoxContainer/PanelContainer2" unique_id=521003825]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/HBoxContainer/PanelContainer2/MarginContainer" unique_id=1658243317]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/HBoxContainer/PanelContainer2/MarginContainer/VBoxContainer" unique_id=1085834879]
+layout_mode = 2
+text = "World time"
+
+[node name="HSeparator" type="HSeparator" parent="HBoxContainer/HBoxContainer/PanelContainer2/MarginContainer/VBoxContainer" unique_id=61438375]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="HBoxContainer/HBoxContainer/PanelContainer2/MarginContainer/VBoxContainer" unique_id=599743078]
+layout_mode = 2
+text = "Cape Town: 03:44"
+
+[node name="PanelContainer3" type="PanelContainer" parent="HBoxContainer/HBoxContainer" unique_id=493193583]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/HBoxContainer/PanelContainer3" unique_id=93202859]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/HBoxContainer/PanelContainer3/MarginContainer" unique_id=810792955]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer" unique_id=655898322]
+layout_mode = 2
+text = "Picture"
+
+[node name="HSeparator" type="HSeparator" parent="HBoxContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer" unique_id=1351164461]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/HBoxContainer/PanelContainer3/MarginContainer/VBoxContainer" unique_id=511708405]
+layout_mode = 2
+texture = ExtResource("1_7u3gh")
+expand_mode = 4
+stretch_mode = 5
+
+[node name="Control2" type="Control" parent="HBoxContainer" unique_id=1492638919]
+layout_mode = 2
+size_flags_horizontal = 3
