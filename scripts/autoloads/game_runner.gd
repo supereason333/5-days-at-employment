@@ -12,8 +12,23 @@ signal day_started(day:int)
 var day := 0	# 0 means not running
 var tasks:Array[WorkTask]
 
+var task_idx := -1
+var queued_tasks:Array[WorkTask]
+var queued_tasks_time:PackedFloat32Array
+
 func _ready() -> void:
 	Global.day_finished.connect(_day_finished)
+
+func _process(_dt: float) -> void:
+	if task_idx == -1: return
+	if !Global.working: return
+	if Global.day_progress >= queued_tasks_time[task_idx]:
+		new_task(queued_tasks[task_idx])
+
+		if task_idx >= queued_tasks.size() - 1:
+			task_idx = -1
+		else:
+			task_idx += 1
 
 func _day_finished() -> void:
 	if day == 5:
@@ -33,33 +48,46 @@ func next_day() -> void:
 	call("day_%s" % day)
 
 func day_1() -> void:
+	task_idx = 0
+	spawn_tasks(8, 10)
 	day_started.emit(1)
 	Global.start_day()
 	await wait(1)
 	MailService.recieve_mail(day1_email)
 	await wait(5)
 	MailService.recieve_mail(welcome_email)
-	new_task(VerificationTask.new())
+	# new_task(VerificationTask.new())
+
+
 
 func day_2() -> void:
+	task_idx = 0
+	spawn_tasks(8, 10)
 	day_started.emit(2)
 	Global.start_day()
 	await wait(1)
 	MailService.recieve_mail(day2_email)
 
 func day_3() -> void:
+	task_idx = 0
+	spawn_tasks(9, 11)
 	day_started.emit(3)
 	Global.start_day()
 	await wait(1)
 	MailService.recieve_mail(day3_email)
 
 func day_4() -> void:
+	task_idx = 0
+	spawn_tasks(10, 12)
 	day_started.emit(4)
 	Global.start_day()
 	await wait(1)
+
 	MailService.recieve_mail(day4_email)
 
 func day_5() -> void:
+	task_idx = 0
+	spawn_tasks(12, 14)
 	day_started.emit(5)
 	await wait(1)
 	MailService.recieve_mail(day5_email)
@@ -76,3 +104,12 @@ func new_task(task:WorkTask) -> void:
 func task_completed(task:WorkTask) -> void:
 	tasks.erase(task)
 	print("completed task %s" % task)
+
+func spawn_tasks(_min:int, _max:int) -> void:
+	var t := randi_range(_min, _max)
+	for i in t:
+		var rnd := randf() * 0.8
+		print(rnd)
+		queued_tasks_time.append(rnd)
+		queued_tasks.append(VerificationTask.new())
+	queued_tasks_time.sort()

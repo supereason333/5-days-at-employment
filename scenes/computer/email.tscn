@@ -16,6 +16,12 @@ bg_color = Color(0.25390625, 0.25390625, 0.25390625, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rmqo5"]
 bg_color = Color(0.29101563, 0.29101563, 0.29101563, 1)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kq6fq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mpofa"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u67qj"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kc8ge"]
 
 [node name="Email" type="PanelContainer" unique_id=657309399]
@@ -269,98 +275,31 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_rmqo5")
 [node name="MarginContainer" type="MarginContainer" parent="MessageDisp/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/MainMessage/PanelContainer" unique_id=2116804098]
 layout_mode = 2
 
-[node name="Text" type="Label" parent="MessageDisp/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/MainMessage/PanelContainer/MarginContainer" unique_id=1852126224]
+[node name="Text" type="TextEdit" parent="MessageDisp/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/MainMessage/PanelContainer/MarginContainer" unique_id=2032401601]
 layout_mode = 2
-size_flags_vertical = 0
-text = "wdawdawdawda
-a
-d
-awd
-w
-
-ad
-a
-wd
-wd
-awd
-wa
-da
-wd
-awd
-aw
-wdad
-wa
-wd
-awd
-awd
-w
-aw
-ad
-awd
-aw
-da
-wd
-awd
-awd
-aw
-da
-wd
-awd
-awd
-awd
-aw
-daw
-da
-wd
-d
-wad
-w
-ad
-awd
-a
-sd
-aw
-da
-sd
-aw
-daw
-s
-
-wad
-a
-a
-dwa
-
-sd
-aw
-da
-sd
-sa
-dw
-ad
-sd
-aw
-d
-ad
-aw
-
-sd
-sas
-da
-dw
-ds
-da
-da
-dwa
-
-sd"
-autowrap_mode = 3
+theme_override_colors/font_readonly_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_kq6fq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_mpofa")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_u67qj")
+text = "adadaadawa"
+editable = false
+wrap_mode = 1
 
 [node name="Control2" type="Control" parent="MessageDisp/PanelContainer/MarginContainer/VBoxContainer/ScrollContainer/MainMessage" unique_id=15385193]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Close" type="Button" parent="MessageDisp/PanelContainer/MarginContainer" unique_id=688703419]
+[node name="HBoxContainer" type="HBoxContainer" parent="MessageDisp/PanelContainer/MarginContainer" unique_id=1514141749]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+mouse_filter = 2
+
+[node name="Reply" type="Button" parent="MessageDisp/PanelContainer/MarginContainer/HBoxContainer" unique_id=1481629428]
+layout_mode = 2
+text = "Reply"
+
+[node name="Close" type="Button" parent="MessageDisp/PanelContainer/MarginContainer/HBoxContainer" unique_id=688703419]
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 2
 size_flags_horizontal = 8
@@ -438,7 +377,8 @@ one_shot = true
 [connection signal="pressed" from="MarginContainer/MainSplit/MainInbox/MarginContainer/VBoxContainer/HBoxContainer/Button" to="." method="_delete_inbox_selected"]
 [connection signal="toggled" from="MarginContainer/MainSplit/Sent/MarginContainer/VBoxContainer/HBoxContainer/SelectAllCheck" to="." method="_select_all_sent"]
 [connection signal="pressed" from="MarginContainer/MainSplit/Sent/MarginContainer/VBoxContainer/HBoxContainer/Button" to="." method="_delete_sent_selected"]
-[connection signal="pressed" from="MessageDisp/PanelContainer/MarginContainer/Close" to="MessageDisp" method="close"]
+[connection signal="pressed" from="MessageDisp/PanelContainer/MarginContainer/HBoxContainer/Reply" to="MessageDisp" method="_on_reply_pressed"]
+[connection signal="pressed" from="MessageDisp/PanelContainer/MarginContainer/HBoxContainer/Close" to="MessageDisp" method="close"]
 [connection signal="visibility_changed" from="ComposeDisp" to="ComposeDisp" method="_on_visibility_changed"]
 [connection signal="pressed" from="ComposeDisp/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/Close" to="ComposeDisp" method="_on_close_pressed"]
 [connection signal="pressed" from="ComposeDisp/PanelContainer/MarginContainer/VBoxContainer/PanelContainer/Send" to="ComposeDisp" method="_on_send_pressed"]

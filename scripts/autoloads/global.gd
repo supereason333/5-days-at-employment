@@ -45,6 +45,10 @@ signal boss_exited_office
 var working := true
 
 var time := 0.0
+var day_progress := 0.0:
+	get():
+		if working: return clampf(time / 480, 0, 1)
+		return 0.0
 
 var work_progress := 0.0
 var work_energy := 0.0
@@ -58,6 +62,8 @@ func start_day() -> void:
 	work_progress = 0
 	work_energy = 1
 	time = 0
+	day_progress = 0
+	working = true
 
 func _process(dt: float) -> void:
 	if working:

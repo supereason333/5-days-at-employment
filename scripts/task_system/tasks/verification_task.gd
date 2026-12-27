@@ -35,14 +35,14 @@ func initialize() -> void:
 	print("New verification task")
 	print(site)
 	print(code)
-	mail.contents = """
-	%s mc,
+	mail.contents = \
+"""%s mc,
 
-	Hey, I need to log in, can you please visit %s and send me back the code,
+Hey, I need to log in, can you please visit %s and send me back the code,
 
-	%s,
-	%s
-	""" % [Global.rand_arr(Global.GREETINGS), site, Global.rand_arr(Global.SIGNOFFS), sender]
+%s,
+%s""" \
+	% [Global.rand_arr(Global.GREETINGS), site, Global.rand_arr(Global.SIGNOFFS), sender]
 
 	MailService.recieve_mail(mail)
 
@@ -51,5 +51,5 @@ func mail_sent(mail: MailContents) -> void:
 		if mail.contents.contains(code):
 			MailService.mail_sent.disconnect(mail_sent)
 			is_completed = true
-			Global.work_progress += 0.1
+			Global.work_progress += 1.0 / GameRunner.queued_tasks.size()
 			completed.emit()

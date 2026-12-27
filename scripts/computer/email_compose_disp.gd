@@ -6,9 +6,14 @@ extends MarginContainer
 @onready var err:Label = $PanelContainer/MarginContainer/VBoxContainer/PanelContainer/ErrLabel
 @onready var err_hide_timer:Timer = $Timer
 
+var send_to:String = ""
+
 func _on_visibility_changed() -> void:
 	if visible:
-		to.text = ""
+		if send_to:
+			to.text = send_to
+			send_to = ""
+		else: to.text = ""
 		subject.text = ""
 		body.text = ""
 
