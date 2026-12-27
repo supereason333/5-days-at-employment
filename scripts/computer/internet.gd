@@ -22,6 +22,7 @@ func bookmark(page: StringName) -> void:
 	load_page(page)
 
 func load_page(page: StringName) -> void:
+	page = page.strip_edges()
 	var p:PackedScene = site_lib.get(page)
 	if !p:
 		check_task_pages(page)
@@ -52,7 +53,10 @@ func load_page_node(p: Control) -> void:
 	body.add_child(loaded_page)
 
 func _on_search_pressed() -> void:
+	url_edit.text = url_edit.text.strip_edges()
 	load_page(url_edit.text)
 
 func _on_line_edit_text_submitted(new_text: String) -> void:
+	new_text = new_text.strip_edges()
+	url_edit.text = new_text
 	load_page(new_text)
