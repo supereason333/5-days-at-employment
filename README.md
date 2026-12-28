@@ -4,7 +4,7 @@ This is a game where you have to survive 5 days at an employment establishment. 
 
 ## How to run the game
 
-You can play the web version on my [Itch.io](https://supereason333.itch.io/placeholder). You can also play the downloaded versions for Windows and MacOS however, the windows version may give a Windows Defender warning and the macos version will require you to click "open anyways" in the privacy settings page as it does not have notorization. You can also run the project by downloading or cloning the repository and opening the project with Godot 4.8.
+  You can play the web version on my [Itch.io](https://supereason333.itch.io/5-days-at-employment). You can also play the downloaded versions for Windows and MacOS however, the windows version may give a Windows Defender warning and the macos version will require you to click "open anyways" in the privacy settings page as it does not have notorization. You can also run the project by downloading or cloning the repository and opening the project with Godot 4.8.
 
 To play the game in it current state, you have to respond to the emails you are preiodicly sent per day and you win at the end of the 5th day. If you don't complete everything for two days you get fired and lose.
 
