@@ -65,12 +65,15 @@ func start_day() -> void:
 	day_progress = 0
 	working = true
 
+func end_day() -> void:
+	day_finished.emit()
+	working = false
+
 func _process(dt: float) -> void:
 	if working:
 		time += dt
 		if time >= 480:	# 8 * 60
-			day_finished.emit()
-			working = false
+			end_day()
 
 func rand_arr(arr:Array):
 	return arr[randi_range(0, arr.size() - 1)]

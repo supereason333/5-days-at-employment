@@ -16,6 +16,8 @@ var task_idx := -1
 var queued_tasks:Array[WorkTask]
 var queued_tasks_time:PackedFloat32Array
 
+var days_incomplete := 0
+
 func _ready() -> void:
 	Global.day_finished.connect(_day_finished)
 
@@ -31,6 +33,12 @@ func _process(_dt: float) -> void:
 			task_idx += 1
 
 func _day_finished() -> void:
+	if Global.work_progress < 1:
+		days_incomplete += 1
+	if days_incomplete >= 2:
+		get_tree().change_scene_to_file("uid://cpd2y15cs58oi")	# lose screen
+		return
+
 	if day == 5:
 		print("game finished")
 		get_tree().change_scene_to_file("uid://d34r3wk2761dh")	# win screen
@@ -38,12 +46,17 @@ func _day_finished() -> void:
 		get_tree().change_scene_to_file("uid://3vvlj3tqqerf")	# not work screen
 
 func start_game(change_scene: bool = true) -> void:
+	days_incomplete = 0
 	day = 1
 	if change_scene: get_tree().change_scene_to_file("uid://ccuv52nbiseuw")
+	queued_tasks.clear()
+	queued_tasks_time.clear()
 	day_1()
 
 func next_day() -> void:
 	day += 1
+	queued_tasks.clear()
+	queued_tasks_time.clear()
 	get_tree().change_scene_to_file("uid://ccuv52nbiseuw")	# office scene
 	call("day_%s" % day)
 
@@ -57,7 +70,6 @@ func day_1() -> void:
 	await wait(5)
 	MailService.recieve_mail(welcome_email)
 	# new_task(VerificationTask.new())
-
 
 
 func day_2() -> void:
@@ -109,7 +121,7 @@ func spawn_tasks(_min:int, _max:int) -> void:
 	var t := randi_range(_min, _max)
 	for i in t:
 		var rnd := randf() * 0.8
-		print(rnd)
+		# print(rnd)
 		queued_tasks_time.append(rnd)
 		queued_tasks.append(VerificationTask.new())
 	queued_tasks_time.sort()

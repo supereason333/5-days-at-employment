@@ -404,8 +404,25 @@ offset_right = 534.0
 offset_bottom = 508.0
 placeholder_text = "Notes"
 
+[node name="Next" type="Button" parent="." unique_id=627615837]
+visible = false
+layout_mode = 0
+offset_right = 75.0
+offset_bottom = 31.0
+text = "next day"
+
+[node name="Complete" type="Button" parent="." unique_id=2041952726]
+visible = false
+layout_mode = 0
+offset_left = 75.0
+offset_right = 156.0
+offset_bottom = 31.0
+text = "complete"
+
 [connection signal="pressed" from="UI/Control/Screen/VBoxContainer/MainDisp/WorkButton" to="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" method="open" binds= [0]]
 [connection signal="pressed" from="UI/Control/Screen/VBoxContainer/MainDisp/EmailButton" to="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" method="open" binds= [1]]
 [connection signal="pressed" from="UI/Control/Screen/VBoxContainer/MainDisp/MessagingButton" to="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" method="open" binds= [2]]
 [connection signal="pressed" from="UI/Control/Screen/VBoxContainer/MainDisp/InternetButton" to="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" method="open" binds= [3]]
 [connection signal="pressed" from="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow/TopBar/Close" to="UI/Control/Screen/VBoxContainer/MainDisp/FakeWindow" method="close"]
+[connection signal="pressed" from="Next" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="Complete" to="." method="_on_complete_pressed"]
